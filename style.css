@@ -11,3 +11,6 @@ html[data-theme=c]{--bg:#F5F2FF;--paper:#fff;--ink:#27213E;--accent:#5332A3;--he
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{body{background:var(--paper)}body:not(.printing-award) .app{padding:var(--s0)}body.printing-award header,body.printing-award #guard,body.printing-award #flash,body.printing-award #nav,body.printing-award footer,body.printing-award .noprint{display:none!important}.app{padding:var(--s0)}.certificate{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}.certificate .awardrank{font-size:var(--fs6)}}
 @media(max-width:360px){header .brand{font-size:var(--fs4)}header h1{font-size:var(--fs0)}header button{font-size:var(--fs0);padding:var(--s2);max-width:var(--profile);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+
+/* 外部教材リンク：既存テーマと同じ配色・44px以上の操作領域 */
+.video-link{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:var(--tap);padding:var(--s2) var(--s3);border:var(--border) solid var(--accent);border-radius:var(--rad);background:var(--paper);color:var(--accent);font-weight:var(--weight);text-decoration:none;text-align:left;overflow-wrap:anywhere}.video-link:hover{text-decoration:underline}.video-link .icon{flex:none}.video-row .video-link{max-width:100%}
