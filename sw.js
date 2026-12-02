@@ -1,0 +1,9 @@
+/* Scope-specific shell cache. No third-party requests or record data are cached. */
+const BASE=new URL('./',self.registration.scope),PREFIX='digital-nawatobi-shell:'+encodeURIComponent(BASE.href)+':',CACHE=PREFIX+'launch-review-1';
+const SHELL=['./','./index.html','./style.css','./core.js','./app.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png'];
+const URLS=new Set(SHELL.map(x=>new URL(x,BASE).href));
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);try{await c.addAll(SHELL.map(x=>new Request(new URL(x,BASE),{cache:'reload'})))}catch(err){await caches.delete(CACHE);throw err}})()));
+// Existing pages stay on their current version until closed or explicit approval.
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(PREFIX)&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==BASE.origin||!u.pathname.startsWith(BASE.pathname))return;const nav=r.mode==='navigate'&&(u.pathname===BASE.pathname||u.pathname===new URL('./index.html',BASE).pathname);if(!nav&&!URLS.has(u.href))return;e.respondWith((async()=>{const c=await caches.open(CACHE);return await c.match(nav?new URL('./index.html',BASE).href:u.href)||fetch(r)})())});
+self.addEventListener('message',e=>{if(e.data?.type!=='REQUEST_ACTIVATE'||!e.source?.id)return;e.waitUntil((async()=>{const src=e.source;const windows=(await self.clients.matchAll({type:'window',includeUncontrolled:true})).filter(c=>{const u=new URL(c.url);return u.origin===BASE.origin&&u.pathname.startsWith(BASE.pathname)});if(windows.length!==1||windows[0].id!==src.id){src.postMessage({type:'UPDATE_BLOCKED'});return}src.postMessage({type:'UPDATE_APPROVED'});await self.skipWaiting()})())});
