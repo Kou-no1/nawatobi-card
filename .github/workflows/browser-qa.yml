@@ -1,0 +1,32 @@
+name: Nawatobi release browser QA
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Existing regression tests
+        run: node --test tests/cta.test.mjs tests/ruby.test.mjs
+      - name: Install browser test dependency
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.55.0
+          npx playwright install --with-deps chromium
+      - name: Run browser release checks
+        run: node tests/browser-release.mjs
+      - name: Upload synthetic QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nawatobi-browser-qa
+          path: qa-browser/
+          if-no-files-found: ignore
+          retention-days: 7
