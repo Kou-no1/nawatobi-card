@@ -47,9 +47,14 @@ try{
  await settings(page);await page.locator('button[data-act="applyUpdate"]').waitFor();await page.locator('button[data-act="applyUpdate"]').click();
  await page.waitForFunction(()=>document.querySelector('#main').textContent.includes('別のタブが開いています'),null,{timeout:10000});
  assert.ok(await page.evaluate(async()=>!!(await navigator.serviceWorker.getRegistration())?.waiting));assert.equal(await raw(page),saved);step('second open tab blocks activation');
- await second.close();await page.locator('button[data-act="applyUpdate"]').click();
+ await second.close();
+ // Both legacy notifications may be delivered in either order. Observe the actual controller change.
+ await page.evaluate(()=>{window.__qaControllerChanges=0;navigator.serviceWorker.addEventListener('controllerchange',()=>window.__qaControllerChanges++)});
+ await page.locator('button[data-act="applyUpdate"]').click();
  await page.waitForFunction(async()=>{const r=await navigator.serviceWorker.getRegistration(),k=await caches.keys();return !r?.waiting&&k.some(x=>x.endsWith('launch-v1.1.2'))&&!k.some(x=>x.endsWith('launch-v1.1.0'))},null,{timeout:20000});
- await page.waitForFunction(()=>document.querySelector('#main').textContent.includes('新しい版を読み込めます'),null,{timeout:10000});
+ await page.waitForFunction(()=>window.__qaControllerChanges>0&&!!navigator.serviceWorker.controller,null,{timeout:20000});
+ await page.waitForFunction(()=>{const main=document.querySelector('#main'),btn=main.querySelector('button[data-act="applyUpdate"]');return btn&&!btn.disabled&&(/新しい版を読み込めます|更新を受け付けました/.test(main.textContent))},null,{timeout:20000});
+ step('candidate activated and legacy reload action is available');
  assert.equal(await raw(page),saved);await page.locator('button[data-act="applyUpdate"]').click();await page.locator('#main .home-actions').waitFor({timeout:20000});
  assert.ok(await page.locator('#main ruby[data-nawa-ruby]').count()>0);assert.equal(await raw(page),saved);
  await settings(page);assert.ok((await page.locator('#main').textContent()).includes('バージョン 1.1.2'));assert.equal(await page.locator('#rubyEnabled').isChecked(),true);await nav(page,'home');step('approved update loads new ruby app without changing stored bytes');
