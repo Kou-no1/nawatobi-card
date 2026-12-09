@@ -59,3 +59,9 @@ html[data-ruby=on] .duration button{min-height:56px;padding-inline:2px}
 html[data-ruby=on] .action-preview{min-height:56px}
 html[data-ruby=on] #tapTotal{white-space:nowrap}
 @media(max-width:360px){html[data-ruby=on] .rank-row{grid-template-columns:40px minmax(0,1fr) auto}html[data-ruby=on] .action-card{grid-template-columns:minmax(54px,auto) minmax(0,1fr) 10px;gap:8px}html[data-ruby=on] .action-preview{min-width:54px}}
+
+/* Release QA: ruby must stay inline inside a single flex/grid label. */
+.field-label,.check>span{display:block;min-width:0;overflow-wrap:anywhere;line-height:1.7}
+label.check>input{flex:none}
+button[data-act="month"]{min-width:48px;min-height:48px}
+@media(max-width:360px){.duration{grid-template-columns:repeat(3,minmax(0,1fr))}}

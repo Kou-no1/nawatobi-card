@@ -32,14 +32,15 @@ async function layout(page,label){const report=await page.evaluate(()=>{
  const root=document.documentElement,main=document.querySelector('#main');
  const boxes=[...main.querySelectorAll('button:not(:disabled)')].filter(b=>!b.closest('.scroll')&&b.getBoundingClientRect().width>0).map(b=>({act:b.dataset.act||'',w:b.getBoundingClientRect().width,h:b.getBoundingClientRect().height}));
  const overflow=[...main.querySelectorAll('button:not(:disabled),.action-copy,.stampbox,.mode-card,.choice-label')].filter(el=>!el.closest('.scroll')&&el.clientWidth>0&&el.scrollWidth>el.clientWidth+2).map(el=>({class:el.className,act:el.dataset.act||'',text:el.textContent.slice(0,35),client:el.clientWidth,scroll:el.scrollWidth}));
+ const outside=[...main.querySelectorAll('*')].filter(e=>!e.closest('.scroll')&&e.getBoundingClientRect().right>innerWidth+2&&e.getBoundingClientRect().width>0).slice(0,12).map(e=>({tag:e.tagName,class:String(e.className),id:e.id,right:e.getBoundingClientRect().right,text:e.textContent.slice(0,40)}));
  const overlaps=[...main.querySelectorAll('ruby[data-nawa-ruby]')].filter(r=>r.querySelector('rt')&&!r.querySelector('rt').textContent.trim()).length;
- return {viewport:innerWidth,doc:root.scrollWidth,overflow,blankRuby:overlaps,rubyCount:main.querySelectorAll('ruby[data-nawa-ruby]').length,smallButtons:boxes.filter(b=>b.h<47.5||b.w<47.5)}
+ return {viewport:innerWidth,doc:root.scrollWidth,overflow,outside,blankRuby:overlaps,rubyCount:main.querySelectorAll('ruby[data-nawa-ruby]').length,smallButtons:boxes.filter(b=>b.h<47.5||b.w<47.5)}
  });
+ await page.screenshot({path:output+'/'+label+'.png',fullPage:true});
  assert.ok(report.doc<=report.viewport+2,label+': page horizontal overflow '+JSON.stringify(report));
  assert.equal(report.blankRuby,0,label+': blank ruby');
  // Layout warnings deliberately reported, not misrepresented as a complete accessibility pass.
  if(report.overflow.length||report.smallButtons.length)console.warn('LAYOUT_REVIEW',label,JSON.stringify(report));
- await page.screenshot({path:output+'/'+label+'.png',fullPage:true});
  return report;
 }
 try{
