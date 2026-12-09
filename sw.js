@@ -1,6 +1,6 @@
 /* Scope-specific shell cache. No third-party requests or record data are cached. */
-const BASE=new URL('./',self.registration.scope),PREFIX='digital-nawatobi-shell:'+encodeURIComponent(BASE.href)+':',CACHE=PREFIX+'launch-v1.1.1';
-const SHELL=['./','./index.html','./style.css','./core.js','./app.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png'];
+const BASE=new URL('./',self.registration.scope),PREFIX='digital-nawatobi-shell:'+encodeURIComponent(BASE.href)+':',CACHE=PREFIX+'launch-v1.1.2';
+const SHELL=['./','./index.html','./style.css','./core.js','./app.js','./ruby.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png'];
 const URLS=new Set(SHELL.map(x=>new URL(x,BASE).href));
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);try{await c.addAll(SHELL.map(x=>new Request(new URL(x,BASE),{cache:'reload'})))}catch(err){await caches.delete(CACHE);throw err}})()));
 // Existing pages stay on their current version until closed or explicit approval.

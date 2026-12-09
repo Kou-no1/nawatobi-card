@@ -45,3 +45,17 @@ button.mode-card{min-height:72px;display:grid;gap:4px;align-content:center;justi
 @media(min-width:520px){.home-tools,.mode-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.home-tools button.action-card{grid-template-columns:minmax(0,1fr) 14px;align-content:start;min-height:146px}.home-tools .action-preview{grid-column:1/-1;justify-self:stretch}.home-tools .action-copy{grid-column:1}.home-tools .action-arrow{grid-column:2}}
 @media(hover:hover){button.action-card:not(:disabled):hover,button.choice-button:not(:disabled):hover,button.mode-card:not(:disabled):hover{box-shadow:0 0 0 2px var(--accent)}}
 button.action-card:not(:disabled):active,button.choice-button:not(:disabled):active,button.mode-card:not(:disabled):active{outline:2px solid var(--accent);outline-offset:-3px}
+
+/* v1.1.2: child-facing semantic ruby and stable layout. */
+ruby[data-nawa-ruby]{ruby-position:over;ruby-align:center}
+ruby[data-nawa-ruby] rt{font-size:max(9px,.58em);font-weight:600;line-height:1.12;letter-spacing:0}
+ruby[data-nawa-ruby] rp{font-size:.65em}
+html[data-ruby=on] #main .action-copy strong,html[data-ruby=on] #main .action-copy>span,html[data-ruby=on] #main button.choice-button,html[data-ruby=on] #main button.mode-card{line-height:1.65}
+html[data-ruby=on] #main button:not(.count-big){line-height:1.5}
+html[data-ruby=on] .hero .big,html[data-ruby=on] .num,html[data-ruby=on] .awardrank,html[data-ruby=on] .stat strong{line-height:1.5}
+html[data-ruby=on] .stampbox{padding-block:4px;min-height:52px}
+html[data-ruby=on] .rank-row{gap:8px}
+html[data-ruby=on] .duration button{min-height:56px;padding-inline:2px}
+html[data-ruby=on] .action-preview{min-height:56px}
+html[data-ruby=on] #tapTotal{white-space:nowrap}
+@media(max-width:360px){html[data-ruby=on] .rank-row{grid-template-columns:40px minmax(0,1fr) auto}html[data-ruby=on] .action-card{grid-template-columns:minmax(54px,auto) minmax(0,1fr) 10px;gap:8px}html[data-ruby=on] .action-preview{min-width:54px}}
