@@ -21,11 +21,13 @@ jobs:
       - name: Install browser test dependency
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright@1.55.0
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium webkit
       - name: Run browser release checks
         run: node tests/browser-release.mjs
       - name: Verify actual legacy PWA upgrade
         run: node tests/upgrade-release.mjs
+      - name: WebKit and enlarged-text checks
+        run: node tests/compat-release.mjs
       - name: Upload synthetic QA evidence
         if: always()
         uses: actions/upload-artifact@v4
