@@ -14,3 +14,70 @@ html[data-theme=c]{--bg:#F5F2FF;--paper:#fff;--ink:#27213E;--accent:#5332A3;--he
 
 /* 外部教材リンク：既存テーマと同じ配色・44px以上の操作領域 */
 .video-link{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:var(--tap);padding:var(--s2) var(--s3);border:var(--border) solid var(--accent);border-radius:var(--rad);background:var(--paper);color:var(--accent);font-weight:var(--weight);text-decoration:none;text-align:left;overflow-wrap:anywhere}.video-link:hover{text-decoration:underline}.video-link .icon{flex:none}.video-row .video-link{max-width:100%}
+
+/* Master v2.3: direct action cards and visible choices. */
+:root{--tap:48px;--big-tap:64px;--cal:44px}
+button.primary.full{min-height:56px;font-size:1.0625rem}
+.home-actions,.choice-group{display:grid;gap:12px;min-width:0}
+.home-actions h2{font-size:1.1875rem}
+.home-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+button.action-card{display:grid;grid-template-columns:minmax(62px,auto) minmax(0,1fr) 14px;align-items:center;text-align:left;gap:10px;padding:10px;min-height:72px;border:2px solid var(--contrast-line);border-radius:var(--rad);width:100%}
+button.action-card.primary{border-color:var(--accent);min-height:84px}
+.action-preview{display:grid;align-content:center;justify-items:center;min-width:62px;min-height:48px;padding:4px 6px;background:var(--soft);color:var(--ink);border:1px solid var(--contrast-line);border-radius:var(--r2);font-variant-numeric:tabular-nums}
+.action-preview b{font-size:1.125rem;line-height:1.15}
+.action-preview small{font-size:.75rem;color:inherit;line-height:1.4}
+.action-card.primary .action-preview{background:var(--paper)}
+.action-copy{display:grid;gap:4px;min-width:0}
+.action-copy strong{font-size:1.0625rem;line-height:1.35}
+.action-copy>span{font-size:.875rem;line-height:1.4}
+.action-arrow{font-size:1.5rem;justify-self:center}
+button.action-card:not(.primary) .action-copy>span{color:var(--muted)}
+button.action-card:disabled{background:var(--disabled);color:var(--muted);border-color:var(--contrast-line)}
+button.action-card:disabled .action-preview{background:var(--paper)}
+.choice-grid,.mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+button.choice-button{min-height:56px;font-size:1rem;line-height:1.35;display:grid;gap:4px;align-content:center}
+.choice-selected{display:block;font-size:.8125rem;font-weight:800;color:var(--ink)}
+button.mode-card{min-height:72px;display:grid;gap:4px;align-content:center;justify-items:start;text-align:left;font-size:1rem;padding:10px}
+.mode-preview{font-size:1.125rem;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.mode-card small{font-size:.8125rem;line-height:1.4}
+.duration,.keypad{gap:8px}
+@media(max-width:360px){.duration,.keypad{gap:6px}.duration button,.keypad button{padding-inline:2px}}
+@media(min-width:520px){.home-tools,.mode-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.home-tools button.action-card{grid-template-columns:minmax(0,1fr) 14px;align-content:start;min-height:146px}.home-tools .action-preview{grid-column:1/-1;justify-self:stretch}.home-tools .action-copy{grid-column:1}.home-tools .action-arrow{grid-column:2}}
+@media(hover:hover){button.action-card:not(:disabled):hover,button.choice-button:not(:disabled):hover,button.mode-card:not(:disabled):hover{box-shadow:0 0 0 2px var(--accent)}}
+button.action-card:not(:disabled):active,button.choice-button:not(:disabled):active,button.mode-card:not(:disabled):active{outline:2px solid var(--accent);outline-offset:-3px}
+
+/* v1.1.2: child-facing semantic ruby and stable layout. */
+ruby[data-nawa-ruby]{ruby-position:over;ruby-align:center}
+ruby[data-nawa-ruby] rt{font-size:max(9px,.58em);font-weight:600;line-height:1.12;letter-spacing:0}
+ruby[data-nawa-ruby] rp{font-size:.65em}
+html[data-ruby=on] #main .action-copy strong,html[data-ruby=on] #main .action-copy>span,html[data-ruby=on] #main button.choice-button,html[data-ruby=on] #main button.mode-card{line-height:1.65}
+html[data-ruby=on] #main button:not(.count-big){line-height:1.5}
+html[data-ruby=on] .hero .big,html[data-ruby=on] .num,html[data-ruby=on] .awardrank,html[data-ruby=on] .stat strong{line-height:1.5}
+html[data-ruby=on] .stampbox{padding-block:4px;min-height:52px}
+html[data-ruby=on] .rank-row{gap:8px}
+html[data-ruby=on] .duration button{min-height:56px;padding-inline:2px}
+html[data-ruby=on] .action-preview{min-height:56px}
+html[data-ruby=on] #tapTotal{white-space:nowrap}
+@media(max-width:360px){html[data-ruby=on] .rank-row{grid-template-columns:40px minmax(0,1fr) auto}html[data-ruby=on] .action-card{grid-template-columns:minmax(54px,auto) minmax(0,1fr) 10px;gap:8px}html[data-ruby=on] .action-preview{min-width:54px}}
+
+/* Release QA: ruby must stay inline inside a single flex/grid label. */
+.field-label,.check>span{display:block;min-width:0;overflow-wrap:anywhere;line-height:1.7}
+label.check>input{flex:none}
+button[data-act="month"]{min-width:48px;min-height:48px}
+@media(max-width:360px){.duration{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Keep the normal five-column rhythm; let enlarged ruby and controls reflow. */
+.stampstrip{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(3.25rem,calc((100% - 4 * var(--s1))/5))),1fr))}
+.stampbox{min-width:0;padding-inline:4px;text-align:center}
+.stamp-label{min-width:0;max-width:100%;line-height:1.7;overflow-wrap:anywhere}
+.duration{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(3.5rem,calc((100% - 32px)/5))),1fr))}
+.duration button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:360px){.duration{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(3.5rem,calc((100% - 12px)/3))),1fr))}}
+
+/* Growth summaries and medals must reflow at large text sizes, too. */
+.stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(6rem,calc((100% - 2 * var(--s1))/3))),1fr))}
+.stat{overflow-wrap:anywhere}
+.stat strong{max-width:100%}
+.medals{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(4.5rem,calc((100% - 3 * var(--s1))/4))),1fr))}
+.medal{min-width:0;overflow-wrap:anywhere}
+.medal>span{max-width:100%;line-height:1.7}
