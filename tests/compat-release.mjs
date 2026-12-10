@@ -39,6 +39,7 @@ async function layout(page,label){const report=await page.evaluate(()=>{
  await page.screenshot({path:output+'/'+label+'.png',fullPage:true});
  assert.ok(report.doc<=report.viewport+2,label+': page horizontal overflow '+JSON.stringify(report));
  assert.equal(report.blankRuby,0,label+': blank ruby');
+ if(label.startsWith('text200-'))assert.equal(report.overflow.length,0,label+': overflowing control '+JSON.stringify(report.overflow));
  // Layout warnings deliberately reported, not misrepresented as a complete accessibility pass.
  if(report.overflow.length||report.smallButtons.length)console.warn('LAYOUT_REVIEW',label,JSON.stringify(report));
  return report;

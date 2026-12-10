@@ -65,3 +65,11 @@ html[data-ruby=on] #tapTotal{white-space:nowrap}
 label.check>input{flex:none}
 button[data-act="month"]{min-width:48px;min-height:48px}
 @media(max-width:360px){.duration{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Keep the normal five-column rhythm; let enlarged ruby and controls reflow. */
+.stampstrip{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(3.25rem,calc((100% - 4 * var(--s1))/5))),1fr))}
+.stampbox{min-width:0;padding-inline:4px;text-align:center}
+.stamp-label{min-width:0;max-width:100%;line-height:1.7;overflow-wrap:anywhere}
+.duration{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(3.5rem,calc((100% - 32px)/5))),1fr))}
+.duration button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:360px){.duration{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(3.5rem,calc((100% - 12px)/3))),1fr))}}
